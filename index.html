@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>广东油价 · 国际原油与加油计算器</title>
+  <style>
+
+    :root {
+      color-scheme: light;
+      --ink: #242420; --muted: #62625a; --paper: #f5f4ef; --surface: #fffef9;
+      --orange: #ff814c; --line: #d1d0c6; --rust: #ac411e; --down: #216b55;
+      font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink); background: var(--paper); font-variant-numeric: tabular-nums;
+    }
+    *, *::before, *::after { box-sizing: border-box }
+    body, h1, h2, h3, h4, p, dl, dt, dd, figure { margin: 0 }
+    button, input { font: inherit; color: inherit }
+    :focus-visible { outline: 2px solid #365f9f; outline-offset: 3px }
+    .page { width: min(100%, 1232px); margin: auto; padding: 0 clamp(24px, 4.6vw, 72px) 36px }
+    .masthead, .wordmark, .sample, .heading, .result-head, .volume-head, .numberline, .amount, .steps, .stepper, .costs, .costs .pair { display: flex; align-items: center }
+    .masthead { justify-content: space-between; min-height: 65px; border-bottom: 1px solid var(--line) }
+    .wordmark { gap: 10px; font-weight: 620; font-size: 19px; letter-spacing: -.025em }
+    .brand-icon { width: 28px; height: 28px }
+    .sample { gap: 7px; color: var(--muted); font-size: 12px }
+    .sample::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #9d9d93 }
+    .block { padding-top: 21px }
+    .heading { justify-content: space-between; flex-wrap: wrap; column-gap: 18px; row-gap: 4px }
+    .heading h1, .heading h2, .calc-title { font-weight: 610; line-height: 1.3; letter-spacing: -.045em }
+    .heading h1 { font-size: clamp(25px, 2.1vw, 33px) }
+    .heading h2, .calc-title { font-size: clamp(21px, 1.8vw, 26px) }
+    .unit, .dateline { color: var(--muted); font-size: 13px; line-height: 1.5 }
+    .quotes { display: grid; grid-template-columns: 1fr 1fr; margin: 15px 0 2px }
+    .quote { display: grid; grid-template-columns: minmax(0,1fr) minmax(90px,32%); align-items: center; gap: 18px; min-width: 0 }
+    .quote:first-child { padding-right: clamp(20px, 3.5vw, 55px) }
+    .quote + .quote { border-left: 1px solid var(--line); padding-left: clamp(20px, 3.5vw, 55px) }
+    .quote h2 { font-size: 16px; font-weight: 580; line-height: 1.35 }
+    .price { margin: 2px 0 5px; font-size: clamp(54px, 5.6vw, 77px); font-weight: 450; letter-spacing: -.06em; line-height: 1.03 }
+    .movement { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; color: var(--down); font-size: 14px; line-height: 1.45 }
+    .movement strong { font-weight: 550 }
+    .movement .verb { font-size: 12px }
+    .spark { min-width: 0 }
+    .spark svg { width: 100%; height: 46px; display: block; overflow: visible }
+    .forecast { border-top: 1px solid var(--line); margin-top: 21px }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 11px }
+    th, td { text-align: right; vertical-align: middle; padding: 0 }
+    th:first-child { text-align: left }
+    thead th { height: 28px; font-size: 13px; font-weight: 400; color: var(--muted) }
+    tbody tr { border-top: 1px solid var(--line) }
+    tbody tr:last-child { border-bottom: 1px solid var(--line) }
+    tbody th { font-size: 16px; font-weight: 570 }
+    tbody td { height: 43px; font-size: 23px; letter-spacing: -.035em; font-weight: 450 }
+    td[data-change] { font-weight: 580 }
+    [data-change][data-direction="up"] { color: var(--rust) }
+    [data-change][data-direction="down"], .amount[data-direction="down"] { color: var(--down) }
+    .calc-section { margin-top: 22px }
+    .calc-title { margin-bottom: 10px }
+    .console { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); border: 1px solid #c9c8be; border-radius: 19px; overflow: hidden; background: var(--surface); box-shadow: 0 3px 6px -5px #6b6759 }
+    .readout, .volume { min-width: 0; padding: 16px clamp(18px, 2.15vw, 31px); display: flex; flex-direction: column; justify-content: space-between }
+    .result-head, .volume-head { justify-content: space-between; flex-wrap: wrap; gap: 8px }
+    .result-head h3, .volume-head label { font-size: 16px; font-weight: 550; letter-spacing: -.025em }
+    .grades { display: inline-flex; padding: 2px; border: 1px solid #d5d3c8; border-radius: 8px; background: #eeede6; gap: 2px }
+    .grades label { position: relative; display: grid; align-items: center; cursor: pointer }
+    .grades input { position: absolute; width: 1px; height: 1px; opacity: 0 }
+    .grades span { min-width: 45px; border-radius: 5px; padding: 5px 8px; text-align: center; font-size: 13px; line-height: 18px; user-select: none }
+    .grades input:checked + span { color: white; background: var(--ink) }
+    .grades input:focus-visible + span { outline: 2px solid #365f9f; outline-offset: 2px }
+    .amount { align-items: baseline; gap: 8px; margin: 8px 0 12px; font-size: clamp(56px, 4.9vw, 72px); letter-spacing: -.04em; font-weight: 450; line-height: 1; white-space: nowrap }
+    .amount .sign { font-size: .67em; margin-right: -6px }
+    .amount .sign:empty { display: none }
+    .amount .currency { font-size: 19px; font-weight: 530; letter-spacing: 0 }
+    .costs { gap: clamp(10px, 2.1vw, 34px); border-top: 1px solid #dfded5; padding-top: 10px; color: var(--muted); font-size: 13px }
+    .costs .pair { align-items: baseline; gap: 7px }
+    .costs dt, .costs dd { white-space: nowrap }
+    .costs dd { color: var(--ink); font-size: 18px; letter-spacing: -.025em; font-weight: 500 }
+    .costs dd small { font-size: 12px; margin-left: 3px }
+    .cost-arrow { width: 20px; flex: none; color: #94938b }
+    .volume { background: var(--orange); border-left: 1px solid #df7c4d; color: #2a211b }
+    .stepper { gap: 3px }
+    .stepper button { width: 44px; height: 44px; position: relative; display: grid; place-items: center; background: transparent; border-radius: 50%; border: 0; cursor: pointer }
+    .stepper button::before { content: ""; position: absolute; inset: 5px; border: 1px solid #aa522c; border-radius: 50%; pointer-events: none }
+    .stepper button:hover::before { background: #ffffff29 }
+    .stepper button:disabled { opacity: .35; cursor: default }
+    .stepper svg { width: 13px; height: 13px }
+    .numberline { gap: 8px; align-items: baseline }
+    .numberline input { appearance: textfield; padding: 0; border: 0; border-radius: 3px; background: transparent; width: 2ch; min-width: 0; max-width: 90%; font-size: clamp(45px, 4.2vw, 62px); font-weight: 450; letter-spacing: -.055em; line-height: 1 }
+    .numberline input::-webkit-outer-spin-button, .numberline input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0 }
+    .numberline span { font-size: 17px; font-weight: 500 }
+    .meter { position: relative; padding: 0 7px; margin-top: 7px }
+    .meter-bar { position: relative; height: 26px; border-bottom: 1px solid #7f4129 }
+    .meter-ticks { position: absolute; inset: 0; display: flex; align-items: end; justify-content: space-between; pointer-events: none }
+    .meter-ticks i { width: 1px; height: 6px; background: #723c28 }
+    .meter-ticks i:nth-child(5n + 1) { height: 12px }
+    .meter-ticks i:nth-child(10n + 1) { height: 19px }
+    .meter-ticks i:first-child, .meter-ticks i:last-child { height: 23px }
+    .meter-pointer { position: absolute; width: 2px; height: 26px; bottom: 0; left: var(--position,50%); background: #211e1a; transform: translateX(-50%); pointer-events: none }
+    .meter-pointer::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); border-inline: 5px solid transparent; border-top: 7px solid currentColor }
+    .meter input { position: absolute; z-index: 1; left: 0; top: -6px; width: 100%; height: 44px; cursor: ew-resize; opacity: 0; margin: 0 }
+    .meter:focus-within .meter-bar { outline: 2px solid #365f9f; outline-offset: 4px }
+    .graduations { display: flex; justify-content: space-between; margin: 6px -7px 0; font-size: 12px; color: #513023; line-height: 1.4 }
+    .graduations span { width: 20px; text-align: center }
+    .graduations span:first-child { text-align: left } .graduations span:last-child { text-align: right }
+    @media(max-width: 850px) {
+      .quote { gap: 10px }
+      .costs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px }
+      .costs .pair { display: grid; gap: 3px }
+    }
+    @media(max-width: 680px) {
+      .page { padding: 0 20px 24px }
+      .masthead { min-height: 56px } .wordmark { font-size: 17px }
+      .brand-icon { width: 26px; height: 26px }
+      .block { padding-top: 16px }
+      .heading { gap: 4px 9px }
+      .unit, .dateline { font-size: 12px }
+      .quotes { margin-top: 14px }
+      .quote { display: block }
+      .quote:first-child { padding-right: 14px } .quote + .quote { padding-left: 17px }
+      .quote h2 { font-size: 15px } .price { font-size: clamp(39px, 10.3vw, 56px) }
+      .movement { gap: 4px; font-size: 13px }
+      .spark { margin-top: 9px; max-width: 150px }
+      .spark svg { height: 22px }
+      .forecast { margin-top: 16px }
+      .heading h2, .calc-title { font-size: 21px }
+      tbody th { font-size: 15px } tbody td { font-size: 20px; height: 38px }
+      .console { display: flex; flex-direction: column; border-radius: 16px }
+      .calc-section { margin-top: 18px }
+      .readout, .volume { padding: 13px 17px }
+      .grades { padding: 0 3px } .grades label { min-height: 44px }
+      .amount { font-size: 55px; margin: 7px 0 11px }
+      .volume { border-left: 0; border-top: 1px solid #df7c4d }
+      .numberline input { font-size: 45px }
+      .meter { margin-top: 5px }
+    }
+    @media(max-width: 370px) {
+      .page { padding-inline: 14px }
+      .forecast .heading { align-items: baseline }
+      .heading h2, .calc-title { font-size: 20px }
+      thead th { font-size: 12px }
+      .movement { gap: 3px; font-size: 12px }
+    }
+    @media(forced-colors: active) {
+      .meter-ticks i, .meter-pointer { background: CanvasText }
+      .meter-pointer::before { border-top-color: CanvasText }
+      .grades input:checked + span { outline: 2px solid Highlight }
+    }
+    .movement[data-direction="up"] { color:var(--rust) }
+    .movement[data-direction="flat"] { color:var(--muted) }
+    .prior { color:var(--muted); text-align:right; font-size:13px }
+    .prior strong { display:block; font-size:24px; font-weight:480; color:var(--ink) }
+    [hidden] { display:none !important }
+    @media(max-width:680px) {
+      .prior { margin-top:10px; display:flex; align-items:baseline; gap:5px; font-size:12px; text-align:left }
+      .prior strong { font-size:16px }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="wordmark">
+        <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="0" y="0" width="32" height="32" rx="8" fill="currentColor"/><path d="M8.5 23V9a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v14M7 23h14M10.5 12h7M20 14l2 2v4a1.5 1.5 0 0 0 3 0v-6.5l-3-3" fill="none" stroke="#ff8a55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>广东油价</span>
+      </div>
+      <div class="mast-meta"><span id="snapshot-date" class="sample"></span></div>
+    </header>
+    <main>
+      <section class="block market" aria-labelledby="crudeTitle">
+        <div class="heading"><h1 id="crudeTitle">国际原油</h1><span class="dateline" id="market-date"></span></div>
+        <div class="quotes">
+          <article class="quote" data-benchmark="brent" aria-labelledby="brent">
+            <div><h2 id="brent">布伦特</h2><p class="price">—</p>
+              <p class="movement"></p></div>
+            <div class="history"></div>
+          </article>
+          <article class="quote" data-benchmark="wti" aria-labelledby="wti">
+            <div><h2 id="wti">WTI</h2><p class="price">—</p>
+              <p class="movement"></p></div>
+            <div class="history"></div>
+          </article>
+        </div>
+      </section>
+      <section class="block forecast" aria-labelledby="domesticTitle">
+        <div class="heading"><h2 id="domesticTitle">广东下轮调价预估</h2><span id="window" class="unit"></span></div>
+        <table aria-label="广东汽油现行最高零售价与下轮预估，单位为元每升">
+          <thead><tr><th scope="col">汽油标号</th><th id="retail-label" scope="col">现行限价</th><th scope="col">预计涨跌</th><th scope="col">预计调后</th></tr></thead>
+          <tbody>
+            <tr data-grade="92"><th scope="row">92 号</th><td data-current>—</td><td data-change>—</td><td data-estimated>—</td></tr>
+            <tr data-grade="95"><th scope="row">95 号</th><td data-current>—</td><td data-change>—</td><td data-estimated>—</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="calc-section" aria-labelledby="calcTitle">
+        <h2 class="calc-title" id="calcTitle">加油计算器</h2>
+      <div class="console">
+        <section class="readout" aria-labelledby="resultTitle">
+          <div class="result-head">
+            <h3 id="resultTitle">预计费用差额</h3>
+            <div class="grades" role="radiogroup" aria-label="汽油标号">
+              <label><input type="radio" name="grade" value="92"><span>92 号</span></label>
+              <label><input type="radio" name="grade" value="95" checked><span>95 号</span></label>
+            </div>
+          </div>
+          <div class="amount" role="status" aria-live="polite" aria-atomic="true"><span class="sign"></span><span id="difference">—</span><span class="currency">元</span></div>
+          <dl class="costs">
+            <div class="pair"><dt>当前油费</dt><dd><span id="currentCost">—</span><small>元</small></dd></div>
+            <svg class="cost-arrow" aria-hidden="true" viewBox="0 0 20 10"><path d="M0 5h18m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.15"/></svg>
+            <div class="pair"><dt>调后预计</dt><dd><span id="nextCost">—</span><small>元</small></dd></div>
+          </dl>
+        </section>
+        <section class="volume" aria-label="加油量设置">
+          <div class="volume-head">
+            <label for="litres">加油量</label>
+            <div class="stepper">
+              <button id="less" type="button" aria-label="减少一升"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12" stroke="currentColor" stroke-width="1.7"/></svg></button>
+              <button id="more" type="button" aria-label="增加一升"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 2v12" stroke="currentColor" stroke-width="1.7"/></svg></button>
+            </div>
+          </div>
+          <div class="numberline"><input id="litres" type="number" min="0" max="100" step="1" value="50" inputmode="numeric" aria-label="加油量，单位升"><span>升</span></div>
+          <div class="meter" id="meter">
+            <div class="meter-bar" aria-hidden="true"><div class="meter-ticks" id="ticks"></div><div class="meter-pointer"></div></div>
+            <input type="range" id="slider" min="0" max="100" step="1" value="50" aria-label="调整加油升数" aria-valuetext="50 升">
+            <div class="graduations" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+          </div>
+        </section>
+      </div>
+      </section>
+    </main>
+  </div>
+  <noscript>请开启 JavaScript 查看已核实报价和计算结果。</noscript>
+  <script type="application/json" id="verified-data">{"verifiedOn":"2026-12-02","market":{"asOf":"2026-12-01","kind":"期货结算价","unit":"美元/桶","market":{"brent":{"date":"2026-12-01","price":94.79,"change":4.35,"percent":4.81,"contract":"2027年2月","symbol":"BRNG27","venue":"ICE Futures Europe","source":"新华社","url":"https://www.news.cn/world/20261202/2d26f78bafd34027a8f661066618ed89/c.html","previousSettlement":90.44,"historySource":"市況研究社 · ICE 布伦特 2027 年 2 月合约每日结算价","historyUrl":"https://www.shikyo.biz/brent_crude.htm","history":[{"date":"2026-11-18","price":89.17},{"date":"2026-11-19","price":89.44},{"date":"2026-11-20","price":89.95},{"date":"2026-11-23","price":86.68},{"date":"2026-11-24","price":88.78},{"date":"2026-11-25","price":90.64},{"date":"2026-11-26","price":91.67},{"date":"2026-11-27","price":90.84},{"date":"2026-11-30","price":90.44},{"date":"2026-12-01","price":94.79}]},"wti":{"date":"2026-12-01","price":86.41,"change":4.01,"percent":4.87,"contract":"2027年1月","symbol":"CLF27","venue":"NYMEX","source":"新华社","url":"https://www.news.cn/world/20261202/2d26f78bafd34027a8f661066618ed89/c.html","previousSettlement":82.4,"historySource":"Yahoo Finance · NYMEX 2027 年 1 月合约历史行情、新华社结算报道","historyUrl":"https://finance.yahoo.com/quote/CLF27.NYM/history/","previousUrl":"https://www.news.cn/fortune/20261201/15e43bf2ed864bd384d05d8ae1baabde/c.html","holidayUrl":"https://www.cmegroup.com/tools-information/holiday-calendar/files/2026/thanksgiving-holiday-settlement-times-2026.pdf","history":[{"date":"2026-11-17","price":84.65},{"date":"2026-11-18","price":82.31},{"date":"2026-11-19","price":82.44},{"date":"2026-11-20","price":83.41},{"date":"2026-11-23","price":80.17},{"date":"2026-11-24","price":82.05},{"date":"2026-11-25","price":83.68},{"date":"2026-11-27","price":83.08},{"date":"2026-11-30","price":82.4},{"date":"2026-12-01","price":86.41}]}}},"retail":{"checkedOn":"2026-12-02","effectiveOn":"2026-11-27","current":{"92":804,"95":871},"source":"广东省发展改革委","url":"https://drc.gd.gov.cn/ywgg/content/post_4985529.html","nextWindow":"2026-12-10","windowUrl":"https://www.wuhan.gov.cn/zwgk/tzgg/202612/t20261201_2887300.shtml","tableCopy":{"effectiveOn":"2026-11-27","url":"https://huacheng.gz-cmc.com/pages/2026/11/26/482d9d19ae884c389819b9c657816e78.html","source":"广州日报新花城转载价表"}},"forecast":{"published":"2026-12-02","target":"2026-12-10","delta":{"92":4,"95":5},"yuanPerTonne":55,"cycleDay":4,"source":"隆众资讯","url":"https://www.mysteel.com/oilchem/a/26120207/51EB55EFD8A3DE08.html","method":"隆众依据12月1日原油行情预估本轮上调55元/吨。11月26日标准汽油下调440元/吨，广东92号、95号同期分别下调0.35、0.38元/升。按该比例折算本轮涨幅，四舍五入到分。","extraUrls":["https://drc.gd.gov.cn/ywgg/content/post_4985529.html","https://www.zhanjiang.gov.cn/zjsfw/bmdh/fzggj/zwgk/zdlyxxgk/jghsfxxgk/jfbz/content/mpost_2246928.html"]}}</script>
+  <script>
+    let snapshot = JSON.parse(document.querySelector('#verified-data').textContent);
+    let {market,retail,forecast} = snapshot;
+    const chinaDay = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
+    const shortDate = iso => Number(iso.slice(5,7)) + ' 月 ' + Number(iso.slice(8)) + ' 日';
+    function paintMarket() {
+      const date = document.querySelector('#market-date');
+      const {brent, wti} = market.market;
+      const dateLabel = brent.date === wti.date
+        ? shortDate(brent.date)
+        : '布伦特 ' + shortDate(brent.date) + '、WTI ' + shortDate(wti.date);
+      date.textContent = dateLabel + ' · 期货结算价 · 美元/桶';
+      for (const article of document.querySelectorAll('[data-benchmark]')) {
+        const item = market.market[article.dataset.benchmark];
+        article.querySelector('.price').textContent = item.price.toFixed(2);
+        const movement = article.querySelector('.movement');
+        const direction = directionOf(item.change);
+        movement.dataset.direction = direction;
+        const verb = direction === 'up' ? '日涨' : direction === 'down' ? '日跌' : '持平';
+        movement.textContent = verb + ' ' + Math.abs(item.change).toFixed(2) + ' (' + Math.abs(item.percent).toFixed(2) + '%)';
+        paintHistory(article.querySelector('.history'),item);
+      }
+    }
+    function paintHistory(container,item) {
+      const points = (item.history || []).slice(-10);
+      if (points.length < 3 || points.at(-1).date !== item.date) {
+        container.className = 'history prior';
+        const number = document.createElement('strong');
+        number.textContent = (item.price - item.change).toFixed(2);
+        container.replaceChildren('前结算价', number);
+        return;
+      }
+      const lo = Math.min(...points.map(p=>p.price));
+      const hi = Math.max(...points.map(p=>p.price));
+      const coords = points.map((p,i)=>[3 + 162*i/(points.length-1), hi===lo ? 22 : 37-31*(p.price-lo)/(hi-lo)]);
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns,'svg');
+      svg.setAttribute('viewBox','0 0 170 44');
+      svg.setAttribute('preserveAspectRatio','none');
+      svg.setAttribute('role','img');
+      svg.setAttribute('aria-label',points.map(p=>p.date + ' ' + p.price.toFixed(2)).join('，'));
+      const line = document.createElementNS(ns,'polyline');
+      for(const [attr,value] of Object.entries({points:coords.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#6f8277','stroke-width':1.6,'vector-effect':'non-scaling-stroke'})) line.setAttribute(attr,value);
+      svg.append(line);
+      container.className = 'history spark';
+      container.replaceChildren(svg);
+    }
+    function currentPeriod(day) {
+      return retail.effectiveOn <= day && (retail.nextWindow ? day <= retail.nextWindow : day === retail.checkedOn);
+    }
+    function canForecast(day) {
+      return currentPeriod(day) && forecast && forecast.published >= retail.effectiveOn && forecast.published <= day &&
+        forecast.target && forecast.target === retail.nextWindow && day <= forecast.target;
+    }
+    function pricesFor(grade,day) {
+      const actual = retail.current[grade];
+      const delta = canForecast(day) ? forecast.delta[grade] : null;
+      return {actual,delta,estimated:Number.isInteger(delta) ? actual + delta : null};
+    }
+    function paintStatus(day) {
+      document.querySelector('#snapshot-date').textContent = shortDate(snapshot.verifiedOn) + '核对';
+      document.querySelector('#snapshot-date').title = snapshot.verifiedOn + '，北京时间';
+      document.querySelector('#window').textContent = currentPeriod(day) && retail.nextWindow ? shortDate(retail.nextWindow) + ' 24 时窗口 · 元/升' : '调价窗口待核实 · 元/升';
+      document.querySelector('#retail-label').textContent = currentPeriod(day) ? '现行限价' : '上期限价';
+    }
+    const litres = document.querySelector('#litres');
+    const slider = document.querySelector('#slider');
+    const meter = document.querySelector('#meter');
+    const less = document.querySelector('#less');
+    const more = document.querySelector('#more');
+    const grades = document.querySelectorAll('input[name="grade"]');
+    const priceRows = document.querySelectorAll('tr[data-grade]');
+    const directions = {
+      up: { sign: '+', changeLabel: '上调', resultTitle: '预计多花' },
+      down: { sign: '−', changeLabel: '下调', resultTitle: '预计少花' },
+      flat: { sign: '', changeLabel: '持平', resultTitle: '预计费用不变' }
+    };
+    const output = {
+      current: document.querySelector('#currentCost'),
+      next: document.querySelector('#nextCost'),
+      difference: document.querySelector('#difference'),
+      sign: document.querySelector('.sign'),
+      title: document.querySelector('#resultTitle')
+    };
+    const ticks = document.querySelector('#ticks');
+    for (let i = 0; i <= 40; i++) ticks.append(document.createElement('i'));
+    let volume = 50;
+    function directionOf(change) {
+      if (change === 0) return 'flat';
+      return change > 0 ? 'up' : 'down';
+    }
+    function formatYuan(cents) {
+      return (cents / 100).toFixed(2);
+    }
+    function renderPriceRow(row,day) {
+      const {actual,delta,estimated} = pricesFor(row.dataset.grade,day);
+      row.querySelector('[data-current]').textContent = formatYuan(actual);
+      row.querySelector('[data-estimated]').textContent = estimated === null ? '—' : formatYuan(estimated);
+      const cell = row.querySelector('[data-change]');
+      if (delta === null) {
+        cell.textContent = '待更新'; delete cell.dataset.direction; cell.removeAttribute('aria-label');
+        return;
+      }
+      const direction = directionOf(delta);
+      cell.textContent = directions[direction].sign + formatYuan(Math.abs(delta));
+      cell.dataset.direction = direction;
+      cell.setAttribute('aria-label','预计' + directions[direction].changeLabel + ' ' + formatYuan(Math.abs(delta)) + ' 元每升');
+    }
+    function render() {
+      const grade = document.querySelector('input[name="grade"]:checked').value;
+      const day = chinaDay();
+      const {actual,delta,estimated} = pricesFor(grade,day);
+      const difference = delta === null ? null : delta * volume;
+      const direction = difference === null ? 'flat' : directionOf(difference);
+      const wording = directions[direction];
+      output.current.textContent = currentPeriod(day) ? formatYuan(actual*volume) : '—';
+      output.next.textContent = estimated === null ? '—' : formatYuan(estimated*volume);
+      output.difference.textContent = difference === null ? '—' : formatYuan(Math.abs(difference));
+      output.sign.textContent = difference === null ? '' : wording.sign;
+      output.title.textContent = difference === null ? '调幅待更新' : wording.resultTitle;
+      output.difference.parentElement.dataset.direction = direction;
+      priceRows.forEach(row=>renderPriceRow(row,day));
+      meter.style.setProperty('--position', volume + '%');
+      slider.value = volume;
+      slider.setAttribute('aria-valuetext', volume + ' 升');
+      litres.style.width = (String(volume).length + 0.06) + 'ch';
+      less.disabled = volume === 0;
+      more.disabled = volume === 100;
+    }
+    function setVolume(value) {
+      volume = Math.max(0, Math.min(100, Math.round(value)));
+      litres.value = volume;
+      render();
+    }
+    grades.forEach(option => option.addEventListener('change', render));
+    slider.addEventListener('input', () => setVolume(slider.valueAsNumber));
+    less.addEventListener('click', () => setVolume(volume - 1));
+    more.addEventListener('click', () => setVolume(volume + 1));
+    litres.addEventListener('input', () => {
+      if (Number.isFinite(litres.valueAsNumber)) setVolume(litres.valueAsNumber);
+    });
+    litres.addEventListener('blur', () => setVolume(volume));
+    litres.addEventListener('keydown', event => {
+      if (event.key === 'Enter') litres.blur();
+    });
+    function refreshView() {
+      paintMarket();
+      paintStatus(chinaDay());
+      render();
+    }
+    let lastFileCheck = 0;
+    let loading = false;
+    function checkPublishedData() {
+      if (loading || document.hidden || Date.now() - lastFileCheck < 60000) return;
+      const base = new URL(document.baseURI);
+      const name = decodeURIComponent(base.pathname).split('/').pop();
+      let relative;
+      if (name === '加油计算器.html') relative = '../data/current.js';
+      else if (name === '三案预览.html' || name === 'index.html' || name === '') relative = 'data/current.js';
+      else return;
+      lastFileCheck = Date.now();
+      loading = true;
+      const url = new URL(relative,base);
+      url.searchParams.set('checked',String(lastFileCheck));
+      const script = document.createElement('script');
+      script.src = url.href;
+      script.onload = script.onerror = () => { loading = false; script.remove(); };
+      document.head.append(script);
+    }
+    window.addEventListener('guangdong-oil-data', event => {
+      const update = event.detail;
+      if (!update || update.verifiedOn < snapshot.verifiedOn || !update.market || !update.retail) return;
+      snapshot = update;
+      ({market,retail,forecast} = update);
+      refreshView();
+    });
+    refreshView();
+    checkPublishedData();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) { paintStatus(chinaDay()); render(); checkPublishedData(); }
+    });
+    setInterval(() => { paintStatus(chinaDay()); render(); checkPublishedData(); }, 15 * 60 * 1000);
+  </script>
+</body>
+</html>
