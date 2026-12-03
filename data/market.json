@@ -1,23 +1,22 @@
 {
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-02",
   "kind": "期货结算价",
   "unit": "美元/桶",
   "market": {
     "brent": {
-      "date": "2026-12-01",
-      "price": 94.79,
-      "change": 4.35,
-      "percent": 4.81,
+      "date": "2026-12-02",
+      "price": 95.33,
+      "change": 0.54,
+      "percent": 0.57,
       "contract": "2027年2月",
       "symbol": "BRNG27",
       "venue": "ICE Futures Europe",
-      "source": "新华社",
-      "url": "https://www.news.cn/world/20261202/2d26f78bafd34027a8f661066618ed89/c.html",
-      "previousSettlement": 90.44,
-      "historySource": "市況研究社 · ICE 布伦特 2027 年 2 月合约每日结算价",
+      "source": "财联社",
+      "url": "https://api3.cls.cn/share/article/2551305",
+      "previousSettlement": 94.79,
+      "historySource": "市況研究社 · ICE 布伦特 2027 年 2 月合约每日结算价、财联社",
       "historyUrl": "https://www.shikyo.biz/brent_crude.htm",
       "history": [
-        {"date": "2026-11-18", "price": 89.17},
         {"date": "2026-11-19", "price": 89.44},
         {"date": "2026-11-20", "price": 89.95},
         {"date": "2026-11-23", "price": 86.68},
@@ -26,26 +25,27 @@
         {"date": "2026-11-26", "price": 91.67},
         {"date": "2026-11-27", "price": 90.84},
         {"date": "2026-11-30", "price": 90.44},
-        {"date": "2026-12-01", "price": 94.79}
-      ]
+        {"date": "2026-12-01", "price": 94.79},
+        {"date": "2026-12-02", "price": 95.33}
+      ],
+      "previousUrl": "https://www.news.cn/world/20261202/2d26f78bafd34027a8f661066618ed89/c.html"
     },
     "wti": {
-      "date": "2026-12-01",
-      "price": 86.41,
-      "change": 4.01,
-      "percent": 4.87,
+      "date": "2026-12-02",
+      "price": 86.99,
+      "change": 0.58,
+      "percent": 0.67,
       "contract": "2027年1月",
       "symbol": "CLF27",
       "venue": "NYMEX",
-      "source": "新华社",
-      "url": "https://www.news.cn/world/20261202/2d26f78bafd34027a8f661066618ed89/c.html",
-      "previousSettlement": 82.40,
-      "historySource": "Yahoo Finance · NYMEX 2027 年 1 月合约历史行情、新华社结算报道",
+      "source": "财联社",
+      "url": "https://api3.cls.cn/share/article/2551305",
+      "previousSettlement": 86.41,
+      "historySource": "Yahoo Finance · NYMEX 2027 年 1 月合约历史行情、新华社及财联社",
       "historyUrl": "https://finance.yahoo.com/quote/CLF27.NYM/history/",
-      "previousUrl": "https://www.news.cn/fortune/20261201/15e43bf2ed864bd384d05d8ae1baabde/c.html",
+      "previousUrl": "https://www.news.cn/world/20261202/2d26f78bafd34027a8f661066618ed89/c.html",
       "holidayUrl": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2026/thanksgiving-holiday-settlement-times-2026.pdf",
       "history": [
-        {"date": "2026-11-17", "price": 84.65},
         {"date": "2026-11-18", "price": 82.31},
         {"date": "2026-11-19", "price": 82.44},
         {"date": "2026-11-20", "price": 83.41},
@@ -54,7 +54,8 @@
         {"date": "2026-11-25", "price": 83.68},
         {"date": "2026-11-27", "price": 83.08},
         {"date": "2026-11-30", "price": 82.40},
-        {"date": "2026-12-01", "price": 86.41}
+        {"date": "2026-12-01", "price": 86.41},
+        {"date": "2026-12-02", "price": 86.99}
       ]
     }
   }
