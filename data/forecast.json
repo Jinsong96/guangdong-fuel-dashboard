@@ -1,15 +1,15 @@
 {
-  "published": "2026-12-02",
+  "published": "2026-12-03",
   "target": "2026-12-10",
   "delta": {
-    "92": 4,
-    "95": 5
+    "92": 6,
+    "95": 6
   },
-  "yuanPerTonne": 55,
-  "cycleDay": 4,
+  "yuanPerTonne": 70,
+  "cycleDay": 5,
   "source": "隆众资讯",
-  "url": "https://www.mysteel.com/oilchem/a/26120207/51EB55EFD8A3DE08.html",
-  "method": "隆众依据12月1日原油行情预估本轮上调55元/吨。11月26日标准汽油下调440元/吨，广东92号、95号同期分别下调0.35、0.38元/升。按该比例折算本轮涨幅，四舍五入到分。",
+  "url": "https://www.mysteel.com/oilchem/a/26120307/BEACF5CA63E37545.html",
+  "method": "隆众依据12月2日原油行情估算本轮上调70元/吨。参考11月26日标准汽油下调440元/吨时，广东92号、95号分别下调0.35、0.38元/升，按此比例折算，四舍五入到分。",
   "extraUrls": [
     "https://drc.gd.gov.cn/ywgg/content/post_4985529.html",
     "https://www.zhanjiang.gov.cn/zjsfw/bmdh/fzggj/zwgk/zdlyxxgk/jghsfxxgk/jfbz/content/mpost_2246928.html"
