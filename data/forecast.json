@@ -1,15 +1,15 @@
 {
-  "published": "2026-12-07",
+  "published": "2026-12-08",
   "target": "2026-12-10",
   "delta": {
     "92": 0,
     "95": 0
   },
-  "yuanPerTonne": 10,
-  "cycleDay": 7,
+  "yuanPerTonne": 5,
+  "cycleDay": 8,
   "source": "隆众资讯",
-  "url": "https://nenghua.mysteel.com/a/26120707/972FAEDD293CA807.html",
-  "method": "隆众资讯12月7日依据截至12月4日的本周期行情测算，原油综合变化率为0.23%，对应理论上调10元/吨。低于50元/吨的调整门槛，按当前测算广东92号和95号暂预计不调价。实际结果以12月10日窗口公告为准。",
+  "url": "https://www.oilchem.net/26-1208-08-48960ad0b393a37b.html",
+  "method": "隆众资讯12月8日依据截至12月7日的本周期行情测算，原油综合变化率为0.11%，对应理论上调5元/吨。低于50元/吨的调整门槛，按当前测算广东92号和95号暂预计不调价。实际结果以12月10日窗口公告为准。",
   "extraUrls": [
     "https://www.ndrc.gov.cn/xxgk/zcfb/tz/201601/W020190905506573420251.pdf#page=2"
   ]
