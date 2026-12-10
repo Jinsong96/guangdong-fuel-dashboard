@@ -1,16 +1,17 @@
 {
-  "published": "2026-12-09",
+  "published": "2026-12-10",
   "target": "2026-12-10",
   "delta": {
     "92": 0,
     "95": 0
   },
-  "yuanPerTonne": -10,
-  "cycleDay": 9,
-  "source": "隆众资讯",
-  "url": "https://www.mysteel.com/oilchem/a/26120907/A7325B80DFE8B831.html",
-  "method": "隆众资讯12月9日根据截至12月8日（第9个工作日）的行情测算，原油综合变化率为-0.22%，对应理论下调10元/吨。下调幅度低于50元/吨的调价门槛，广东92号和95号目前预计持平，最终以12月10日窗口公告为准。",
+  "yuanPerTonne": -5,
+  "cycleDay": 10,
+  "source": "卓创资讯",
+  "url": "https://energy.sci99.com/product/refined_oil",
+  "method": "卓创资讯12月10日第10个工作日测算，参考原油变化率为-0.14%，对应理论下调5元/吨，低于50元/吨的调价门槛。金联创同日也预计本轮不作调整。广东92号和95号零售限价预计持平，最终以12月10日窗口的国家发展改革委公告为准。",
   "extraUrls": [
+    "https://oil.315i.com/chengpy.html",
     "https://www.ndrc.gov.cn/xxgk/zcfb/tz/201601/W020190905506573420251.pdf#page=2"
   ]
 }
