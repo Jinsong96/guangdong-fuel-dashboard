@@ -1,17 +1,19 @@
 {
-  "published": "2026-12-10",
-  "target": "2026-12-10",
+  "published": "2026-12-11",
+  "target": "2026-12-24",
   "delta": {
-    "92": 0,
-    "95": 0
+    "92": -11,
+    "95": -12
   },
-  "yuanPerTonne": -5,
-  "cycleDay": 10,
+  "yuanPerTonne": -140,
+  "cycleDay": 1,
   "source": "卓创资讯",
   "url": "https://energy.sci99.com/product/refined_oil",
-  "method": "卓创资讯12月10日第10个工作日测算，参考原油变化率为-0.14%，对应理论下调5元/吨，低于50元/吨的调价门槛。金联创同日也预计本轮不作调整。广东92号和95号零售限价预计持平，最终以12月10日窗口的国家发展改革委公告为准。",
+  "method": "国家发展改革委12月10日宣布本轮价格不作调整。12月11日为下一轮第1个工作日，卓创资讯和金联创均预计12月24日24时下调140元/吨。按广东11月12日和26日两次公告的价表，标准汽油下调440元/吨时，92号从8.39降至8.04元/升，95号从9.09降至8.71元/升。分别按0.35和0.38元/升乘以140/440，四舍五入至分，预计每升下调0.11和0.12元。最终以调价公告为准。",
   "extraUrls": [
     "https://oil.315i.com/chengpy.html",
-    "https://www.ndrc.gov.cn/xxgk/zcfb/tz/201601/W020190905506573420251.pdf#page=2"
+    "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261210_1410525.html",
+    "https://www.zhanjiang.gov.cn/zdlyxxgk/jgsf/jfbz/content/mpost_2246929.html",
+    "https://www.zhanjiang.gov.cn/zjsfw/bmdh/fzggj/zwgk/zdlyxxgk/jghsfxxgk/jfbz/content/post_2251327.html"
   ]
 }

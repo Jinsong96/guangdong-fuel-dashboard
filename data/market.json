@@ -1,23 +1,22 @@
 {
-  "asOf": "2026-12-09",
+  "asOf": "2026-12-10",
   "kind": "期货结算价",
   "unit": "美元/桶",
   "market": {
     "brent": {
-      "date": "2026-12-09",
-      "price": 89.7,
-      "change": -1.05,
-      "percent": -1.16,
+      "date": "2026-12-10",
+      "price": 90.18,
+      "change": 0.48,
+      "percent": 0.54,
       "contract": "2027年2月",
       "symbol": "BRNG27",
       "venue": "ICE Futures Europe",
-      "source": "新华社（澎湃新闻转载）",
-      "url": "https://m.thepaper.cn/newsDetail_forward_34664823",
-      "previousSettlement": 90.75,
+      "source": "新华社",
+      "url": "https://english.news.cn/20261211/11aea675b97a48149732d204edd8e4c7/c.html",
+      "previousSettlement": 89.70,
       "historySource": "市況研究社 · ICE 布伦特 2027 年 2 月合约每日结算价、新华社及财联社",
       "historyUrl": "https://www.shikyo.biz/brent_crude.htm",
       "history": [
-        {"date": "2026-11-26", "price": 91.67},
         {"date": "2026-11-27", "price": 90.84},
         {"date": "2026-11-30", "price": 90.44},
         {"date": "2026-12-01", "price": 94.79},
@@ -26,27 +25,27 @@
         {"date": "2026-12-04", "price": 91.63},
         {"date": "2026-12-07", "price": 89.89},
         {"date": "2026-12-08", "price": 90.75},
-        {"date": "2026-12-09", "price": 89.70}
+        {"date": "2026-12-09", "price": 89.70},
+        {"date": "2026-12-10", "price": 90.18}
       ],
-      "previousUrl": "https://www.news.cn/20261209/7510a58fc4294fdeb9c05342786a6ed8/c.html"
+      "previousUrl": "https://www.news.cn/fortune/20261210/51fe06252abb4de7a2cc61493fd9e4f2/c.html"
     },
     "wti": {
-      "date": "2026-12-09",
-      "price": 82.01,
-      "change": -0.28,
-      "percent": -0.34,
+      "date": "2026-12-10",
+      "price": 81.91,
+      "change": -0.10,
+      "percent": -0.12,
       "contract": "2027年1月",
       "symbol": "CLF27",
       "venue": "NYMEX",
-      "source": "新华社（澎湃新闻转载）",
-      "url": "https://m.thepaper.cn/newsDetail_forward_34664823",
-      "previousSettlement": 82.29,
+      "source": "新华社",
+      "url": "https://english.news.cn/20261211/11aea675b97a48149732d204edd8e4c7/c.html",
+      "previousSettlement": 82.01,
       "historySource": "Yahoo Finance · NYMEX 2027 年 1 月合约历史行情、新华社、财联社及 Schneider Electric",
       "historyUrl": "https://finance.yahoo.com/quote/CLF27.NYM/history/",
-      "previousUrl": "https://www.news.cn/20261209/7510a58fc4294fdeb9c05342786a6ed8/c.html",
+      "previousUrl": "https://www.news.cn/fortune/20261210/51fe06252abb4de7a2cc61493fd9e4f2/c.html",
       "holidayUrl": "https://www.cmegroup.com/tools-information/holiday-calendar/files/2026/thanksgiving-holiday-settlement-times-2026.pdf",
       "history": [
-        {"date": "2026-11-25", "price": 83.68},
         {"date": "2026-11-27", "price": 83.08},
         {"date": "2026-11-30", "price": 82.40},
         {"date": "2026-12-01", "price": 86.41},
@@ -55,7 +54,8 @@
         {"date": "2026-12-04", "price": 83.15},
         {"date": "2026-12-07", "price": 81.59},
         {"date": "2026-12-08", "price": 82.29},
-        {"date": "2026-12-09", "price": 82.01}
+        {"date": "2026-12-09", "price": 82.01},
+        {"date": "2026-12-10", "price": 81.91}
       ]
     }
   }
